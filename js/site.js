@@ -6,25 +6,25 @@
   function $$(s, c) { return [].slice.call((c || d).querySelectorAll(s)); }
   function now() { return window.performance ? performance.now() : 0; }
 
-  /* first screen: intro veil on the first visit, a plain cover on later visits (home) */
+  /* opening screen: the neon K veil on the opening visit, a plain cover on later visits (home) */
   var isReady = false;
   function ready() { if (isReady) return; isReady = true; h.classList.add('ready'); d.dispatchEvent(new CustomEvent('kavun:ready')); }
   function imgReady(i) {
     var p = i.complete ? Promise.resolve() : new Promise(function (r) { i.addEventListener('load', r); i.addEventListener('error', r); });
     return p.then(function () { return i.decode ? i.decode().catch(function () {}) : 0; });
   }
-  var firsts = $$('img[data-first]');
+  var lcp = $$('img[data-lcp]');
   var fontsP = d.fonts && d.fonts.ready ? d.fonts.ready.catch(function () {}) : Promise.resolve();
   var veil = $('#veil'), cover = $('.cover');
   if (h.classList.contains('veiled') && veil) {
-    var fill = $('.fill', veil), tasks = firsts.map(imgReady).concat([fontsP]), done = 0, lifted = false;
+    var fill = $('.fill', veil), tasks = lcp.map(imgReady).concat([fontsP]), done = 0, lifted = false;
     tasks.forEach(function (p) { p.then(function () { done++; fill.style.transform = 'scaleX(' + (done / tasks.length) + ')'; }); });
     var lift = function () {
       if (lifted) return; lifted = true;
       try { localStorage.setItem('kavun-intro', '1'); } catch (e) {}
       fill.style.transform = 'scaleX(1)';
       var end = function () { h.classList.remove('veiled'); ready(); };
-      if (RM) end(); else { veil.classList.add('out'); setTimeout(end, 800); }
+      if (RM) end(); else { veil.classList.add('out'); setTimeout(end, 750); }
     };
     Promise.all(tasks).then(function () { setTimeout(lift, Math.max(0, 1200 - now()) + 260); });
     setTimeout(lift, Math.max(0, 2500 - now()));
@@ -37,27 +37,14 @@
       var end = function () { h.classList.remove('hold'); ready(); };
       if (RM) end(); else { cover.classList.add('out'); setTimeout(end, 400); }
     };
-    Promise.all(firsts.map(imgReady).concat([fontsP])).then(show);
+    Promise.all(lcp.map(imgReady).concat([fontsP])).then(show);
     setTimeout(show, Math.max(0, 3000 - now()));
   } else {
     h.classList.remove('veiled', 'hold');
     ready();
   }
 
-  /* the neon line: drawn once, when its section comes in */
-  var lines = $$('.neon');
-  function draw(el) { el.classList.add('on'); }
-  if (RM || !('IntersectionObserver' in window)) lines.forEach(draw);
-  else {
-    var heroLine = $('.neon[data-hero]');
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } });
-    }, { rootMargin: '0px 0px -12% 0px' });
-    lines.forEach(function (l) { if (l !== heroLine) io.observe(l); });
-    if (heroLine) { if (isReady) setTimeout(function () { draw(heroLine); }, 200); else d.addEventListener('kavun:ready', function () { setTimeout(function () { draw(heroLine); }, 200); }); }
-  }
-
-  /* header: clear over the hero photo, solid charcoal once scrolled */
+  /* header: clear over the sign, steel once scrolled */
   var hdr = $('.hdr'), over = hdr && hdr.hasAttribute('data-over');
   function hdrState() { if (over) hdr.classList.toggle('solid', window.scrollY > 40 || h.classList.contains('drawer-open')); }
   hdrState();
@@ -155,6 +142,7 @@
     if (!list) return;
     var b = get(), ids = Object.keys(b).filter(function (k) { return b[k].q > 0; }), tot = 0;
     $('.empty').hidden = ids.length > 0; $$('.full').forEach(function (f) { f.hidden = ids.length === 0; });
+    var grid = $('.pick-grid'); if (grid) grid.classList.toggle('is-empty', ids.length === 0);
     list.textContent = '';
     ids.forEach(function (id) {
       var it = b[id], li = d.createElement('li'); li.className = 'bline';
@@ -168,7 +156,7 @@
       plus.addEventListener('click', function () { var c = get(); if (!c[id]) return; c[id].q += 1; save(c); render(); focusLine(id, 'plus'); });
       minus.dataset.id = id; minus.dataset.k = 'minus'; plus.dataset.id = id; plus.dataset.k = 'plus';
       st.appendChild(minus); st.appendChild(q); st.appendChild(plus);
-      var lt = d.createElement('span'); lt.className = 'lt'; lt.textContent = money(it.p * it.q);
+      var lt = d.createElement('span'); lt.className = 'ltot'; lt.textContent = money(it.p * it.q);
       li.appendChild(nm); li.appendChild(st); li.appendChild(lt); list.appendChild(li);
     });
     $('#tot').textContent = money(tot);
