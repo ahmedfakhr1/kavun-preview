@@ -95,7 +95,14 @@
 
   /* lazy photos: warmed a second after load so nothing waits on scroll */
   window.addEventListener('load', function () {
-    setTimeout(function () { $$('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); }, 1000);
+    setTimeout(function () { $$('img[loading="lazy"]').forEach(function (i) { var w = new Image(); w.src = i.currentSrc || i.src; }); }, 1000);
+  });
+  /* a photo that fails gets one fresh retry */
+  $$('img').forEach(function (i) {
+    i.addEventListener('error', function () {
+      if (i.dataset.retry) return; i.dataset.retry = '1';
+      var u = i.getAttribute('src'); i.src = u + (u.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+    });
   });
 
   /* pickup basket, shared by the menu and pickup pages */
