@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
-<title>KAVUN Specialty Coffee, Zamalek</title>
-<meta name="description" content="Hipster coffee, not people. Specialty coffee on a quiet Zamalek street: espresso, V60, Spanish latte, iced matcha and hibiscus. Order ahead for pickup.">
+<title>KAVUN Specialty Coffee, Zamalek and Korba</title>
+<meta name="description" content="Hipster coffee, not people. Specialty coffee in Zamalek and Korba: espresso, V60, Spanish latte, iced matcha and hibiscus. Order ahead for pickup.">
 <meta name="theme-color" content="#0B0E0F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="KAVUN Specialty Coffee, Zamalek">
-<meta property="og:description" content="Hipster coffee, not people. Specialty coffee on a quiet Zamalek street: espresso, V60, Spanish latte, iced matcha and hibiscus. Order ahead for pickup.">
+<meta property="og:title" content="KAVUN Specialty Coffee, Zamalek and Korba">
+<meta property="og:description" content="Hipster coffee, not people. Specialty coffee in Zamalek and Korba: espresso, V60, Spanish latte, iced matcha and hibiscus. Order ahead for pickup.">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-b92029.woff2" as="font" type="font/woff2" crossorigin>
@@ -343,6 +343,11 @@ html.hold .cover { display: block; position: fixed; inset: 0; z-index: 100; back
 .visit-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 .addr { margin-top: 24px; font-style: normal; font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 600; font-size: clamp(22px, 1rem + 1.2vw, 32px); line-height: 1.25; }
 .visit .lead { margin-top: 14px; }
+.branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); margin-top: 28px; }
+.branch h3 { font-family: Archivo, sans-serif; font-stretch: 125%; font-weight: 600; font-size: 15px; letter-spacing: .28em; text-transform: uppercase; color: var(--mute); }
+.branch .addr { margin-top: 10px; font-size: clamp(20px, 1rem + .7vw, 26px); }
+.bnote { margin: 10px 0 18px; color: var(--mute); font-size: 16px; line-height: 1.5; }
+.visit .branches + .btns { margin-top: 28px; }
 .ig { margin-top: 22px; font-size: 17px; }
 .f-store { width: 100%; max-width: 400px; justify-self: end; }
 
@@ -452,6 +457,7 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
 .times input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .times span { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 6px; border: 1px solid rgba(231, 225, 216, .4); border-radius: 2px; font-weight: 500; font-size: 15.5px; text-align: center; white-space: nowrap; cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
 .times input:checked + span { background: var(--clay); border-color: var(--clay); color: var(--char); }
+.times.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .times input:focus-visible + span { outline: 2px solid var(--neon); outline-offset: 2px; }
 .form .btn { width: 100%; }
 .msg { min-height: 1.6em; margin-top: 14px; font-size: 16px; font-weight: 500; }
@@ -491,6 +497,7 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
   .nk { height: 150px; margin: 8px 0 0 8px; }
   .fgrid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branches { grid-template-columns: minmax(0, 1fr); }
   .row { gap: 10px; }
   .btn { padding: 10px 18px; letter-spacing: .06em; }
   .form { padding: 22px 18px; }
@@ -556,7 +563,8 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
     <a href="index.html#visit">Visit</a>
   </nav>
   <div class="dinfo">
-    <p>6a Ismail Mohammed, Abu Al Feda, Zamalek, Cairo</p>
+    <p>Zamalek: 6a Ismail Mohammed, Abu Al Feda</p>
+    <p>Korba: 6 Habib, Heliopolis</p>
     <p><a class="tx" href="tel:+201040433168">+20 10 40433168</a></p>
     <p><a class="tx" href="https://www.instagram.com/kavun.eg/" target="_blank" rel="noopener">@kavun.eg on Instagram</a></p>
   </div>
@@ -572,7 +580,7 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
       <h1 class="sign"><span class="l l1">Hipster</span><span class="sr"> </span><span class="l l2">coffee</span><span class="sr">, </span><span class="l l3">not</span><span class="sr"> </span><span class="l l4">people</span><span class="sr">.</span></h1>
       <div class="tube one g-dk htube" style="--at:var(--hat)" aria-hidden="true"><div class="nl y"><svg class="run ra" viewBox="0 0 1000 700" preserveAspectRatio="none"><path d="M-3 467H1003"/></svg><svg class="bend" viewBox="0 0 600 700"><path d="M-6 467H20C70 465 98 445 102 400L105 75C106 30 128 7 165 7C205 7 233 33 236 70C239 145 238 235 272 290C320 365 420 425 520 445C555 452 568 480 564 520C560 570 545 607 512 605C460 600 370 505 300 469C245 442 196 475 187 530C179 585 200 657 280 683C320 695 370 693 420 693H606"/></svg><svg class="run rb" viewBox="0 0 1000 700" preserveAspectRatio="none"><path d="M-3 693H1003"/></svg></div></div>
       <div class="hcopy">
-        <p class="sub">Specialty coffee on a quiet Zamalek street.</p>
+        <p class="sub">Specialty coffee in Zamalek and Korba.</p>
         <div class="btns"><a class="btn btn-clay" href="menu.html">See the menu</a><a class="btn btn-line" href="pickup.html">Order for pickup</a></div>
       </div>
     </div>
@@ -644,7 +652,7 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
       <h2 id="band-h">Think out of the cup.</h2>
       <p class="big">Order ahead and pick it up.</p>
       <div class="btns"><a class="btn btn-steel" href="pickup.html">Order for pickup</a></div>
-      <p class="deliv">Prefer delivery? <a class="tx" href="https://www.talabat.com/egypt/kavun-zamalek-abo-el-feda" target="_blank" rel="noopener">Kavun is on Talabat.</a></p>
+      <p class="deliv">Prefer delivery? Kavun is on Talabat in <a class="tx" href="https://www.talabat.com/egypt/kavun-zamalek-abo-el-feda" target="_blank" rel="noopener">Zamalek</a> and <a class="tx" href="https://www.talabat.com/egypt/restaurant/1125899/kavun-heliopolis--korba" target="_blank" rel="noopener">Korba</a>.</p>
     </div>
   </div>
 </section>
@@ -655,15 +663,24 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
   <div class="wrap visit-grid">
     <div>
       <h2 id="visit-h">Visit Kavun.</h2>
-      <address class="addr">6a Ismail Mohammed, Abu Al Feda,<br>Zamalek, Cairo</address>
-      <p class="lead">A quiet street, with seats outside.</p>
-      <div class="btns">
-        <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Kavun+Specialty+Coffee+Zamalek" target="_blank" rel="noopener">Open in Maps</a>
-        <a class="btn btn-line-dk" href="tel:+201040433168">Call +20 10 40433168</a>
+      <div class="branches">
+        <div class="branch">
+          <h3>Zamalek</h3>
+          <address class="addr">6a Ismail Mohammed,<br>Abu Al Feda</address>
+          <p class="bnote">A quiet street, with seats outside.</p>
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Kavun+Specialty+Coffee+Zamalek" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+        <div class="branch">
+          <h3>Korba</h3>
+          <address class="addr">6 Habib,<br>Heliopolis</address>
+          <p class="bnote">The newer branch, with seats out front.</p>
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Kavun+Korba+Heliopolis" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
       </div>
+      <div class="btns"><a class="btn btn-line-dk" href="tel:+201040433168">Call +20 10 40433168</a></div>
       <p class="ig">Follow <a class="tx" href="https://www.instagram.com/kavun.eg/" target="_blank" rel="noopener">@kavun.eg</a> on Instagram.</p>
     </div>
-    <figure class="frame f-store"><div class="pane" style="--ar:840/873"><img src="img/storefront.webp" width="840" height="873" alt="The Kavun Specialty Coffee sign over the steel shop front, with two chairs and a table outside" loading="lazy" decoding="async"></div></figure>
+    <figure class="frame f-store"><div class="pane" style="--ar:840/873"><img src="img/storefront.webp" width="840" height="873" alt="The Zamalek branch: the Kavun Specialty Coffee sign over the steel shop front, with two chairs and a table outside" loading="lazy" decoding="async"></div></figure>
   </div>
 </section>
 </main>
@@ -681,8 +698,8 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
       <li><a href="https://www.instagram.com/kavun.eg/" target="_blank" rel="noopener">Instagram @kavun.eg</a></li>
     </ul>
     <div>
-      <p>6a Ismail Mohammed, Abu Al Feda<br>Zamalek, Cairo</p>
-      <ul><li><a href="tel:+201040433168">+20 10 40433168</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kavun+Specialty+Coffee+Zamalek" target="_blank" rel="noopener">Open in Maps</a></li></ul>
+      <p>Zamalek: 6a Ismail Mohammed, Abu Al Feda<br>Korba: 6 Habib, Heliopolis</p>
+      <ul><li><a href="tel:+201040433168">+20 10 40433168</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kavun+Specialty+Coffee+Zamalek" target="_blank" rel="noopener">Zamalek in Maps</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kavun+Korba+Heliopolis" target="_blank" rel="noopener">Korba in Maps</a></li></ul>
     </div>
   </div>
   <div class="wrap"><p class="credit">Website concept by Ahmed Fakhreldin.</p></div>
@@ -870,12 +887,14 @@ fieldset { border: 0; min-width: 0; margin-bottom: 26px; }
   }
   if (list) {
     render();
+    $$('input[name=branch]').forEach(function (r) { r.addEventListener('change', function () { var s = $('#rbranch'); if (s && r.checked) s.textContent = 'Pickup order, ' + r.value; }); });
     $('#send').addEventListener('click', function () {
       var b = get(), ids = Object.keys(b), name = $('#who').value.trim(), msg = $('#formmsg');
       if (!ids.length) return;
       if (!name) { msg.textContent = 'Add your name so the bar knows whose order it is.'; $('#who').focus(); return; }
       var when = ($('input[name=when]:checked') || {}).value || 'ASAP', notes = $('#notes').value.trim(), tot = 0;
-      var lines = ['Hello Kavun, a pickup order:', ''];
+      var br = ($('input[name=branch]:checked') || {}).value || 'Zamalek';
+      var lines = ['Hello Kavun, a pickup order for your ' + br + ' branch:', ''];
       ids.forEach(function (id) { var it = b[id]; tot += it.p * it.q; lines.push(it.q + ' x ' + it.n + ', ' + money(it.p * it.q)); });
       lines.push('', 'Total: ' + money(tot), 'Name: ' + name, 'Pickup: ' + when);
       if (notes) lines.push('Notes: ' + notes);
