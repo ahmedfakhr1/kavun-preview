@@ -182,7 +182,7 @@ html.hold .cover { display: block; position: fixed; inset: 0; z-index: 100; back
 .hip > .ph { min-height: 100%; }
 .hip > .ph img { position: absolute; inset: 0; object-position: 30% 40%; }
 .hip-panel { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--sec) var(--gut); overflow: hidden; min-width: 0; }
-.bigk { position: absolute; top: 50%; right: clamp(-40px, -2vw, 0px); height: 70vh; max-height: 760px; width: auto; aspect-ratio: 78 / 82.4; transform: translateY(-58%); fill: none; stroke-miterlimit: 8; pointer-events: none; }
+.bigk { position: absolute; top: clamp(40px, 6vw, 96px); right: clamp(-40px, -2vw, 0px); height: min(46%, 470px); width: auto; aspect-ratio: 78 / 82.4; fill: none; stroke-miterlimit: 8; pointer-events: none; }
 .bigk .o1 { stroke: var(--teal); stroke-width: 3.2; }
 .bigk .o2 { stroke: var(--char); stroke-width: 2.8; }
 .bigk .o3 { stroke: var(--teal); stroke-width: .38; }
@@ -213,6 +213,8 @@ html.hold .cover { display: block; position: fixed; inset: 0; z-index: 100; back
 .room-copy .lead + .lead { margin-top: 14px; }
 
 /* visit */
+.visit .ph { aspect-ratio: 3 / 4; }
+.visit .ph img { object-position: 0% 50%; }
 .visit .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
 .addr { font-family: Archivo, sans-serif; font-stretch: 112%; font-weight: 600; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); line-height: 1.3; margin-top: 28px; font-style: normal; }
 .visit .ph { aspect-ratio: 640 / 771; max-width: 420px; justify-self: end; width: 100%; }
@@ -319,7 +321,7 @@ fieldset { border: 0; margin-bottom: 26px; min-width: 0; }
   .hip { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hip > .ph { aspect-ratio: 861 / 1394; min-height: 0; max-height: 150vw; }
   .hip-panel { min-height: min(86svh, 640px); }
-  .bigk { height: min(62svh, 118vw); right: -18vw; transform: translateY(-62%); }
+  .bigk { top: 28px; height: min(34svh, 64vw); right: -10vw; }
   .bigk .o2 { stroke-width: 2.66; }
   .bigk .o3 { stroke-width: .27; }
   .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 76%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--gut)); padding: 0 var(--gut) 6px; scroll-padding: 0 var(--gut); scrollbar-width: none; }
